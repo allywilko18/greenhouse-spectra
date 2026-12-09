@@ -151,10 +151,10 @@
 % small extra space is added between paragraphs, so that every column reaches the bottom.
 % If text changes: lower the size (or pad) of a column that runs off the page, raise it if a gap appears.
 \newcommand{\bodyA}{\fontsize{13.6}{16.6}\selectfont}
-\newcommand{\bodyB}{\fontsize{14.0}{17.0}\selectfont}
+\newcommand{\bodyB}{\fontsize{13.4}{16.2}\selectfont}
 \newcommand{\bodyC}{\fontsize{13.4}{16.2}\selectfont}
 \newlength{\padA}\setlength{\padA}{0.4cm}
-\newlength{\padB}\setlength{\padB}{0.88cm}
+\newlength{\padB}\setlength{\padB}{0.25cm}
 \newlength{\padC}\setlength{\padC}{0.16cm}
 
 % ---------------- Diagrams (drawn once, used inside blocks) --------
@@ -303,7 +303,7 @@ linear (top) and log--log (bottom) axes. Areas: Sun (Planck) \ResSplanck\Wm, E49
 \par\vspace{\padB}
 The Planck spectrum of the Sun integrates to \ResSplanck\Wm, within \ResSdiff\,\% of the
 \ResSEref\Wm{} from the measured E490 spectrum~[4]. The two curves agree in all four panels, so
-the units in the code are right. The $\pm\ResTerr$\,K on $T_\earth$ comes from the uncertainty in
+the units are right. The $\pm\ResTerr$\,K on $T_\earth$ comes from the uncertainty in
 the albedo.
 
 \par\vspace{\padB}
@@ -320,8 +320,14 @@ real surface averages 288\,K~[2]. \textbf{The 33\,K difference is the greenhouse
 moment absorb light~[5].}
 \par\vspace{\padB}
 Electronic transitions of \cotwo{} lie in the ultraviolet and pure rotations below 1\,THz, so only
-vibrations matter here. Of the three modes, the \textbf{bend} at $\ResNuQ$\wn{}
-($\ResNuQTHz$\,THz) lies right at the peak of the Earth's emission and dominates the greenhouse effect.
+vibrations matter. The \textbf{bend} at $\ResNuQ$\wn{} ($\ResNuQTHz$\,THz) lies at the peak of
+Earth's emission.
+\par\vspace{\padB}
+Each transition also changes the rotational number $J$, splitting the band (Fig.~4a) into
+a \textbf{P branch} ($\Delta J=-1$) below the centre, an \textbf{R branch} ($\Delta J=+1$) above it
+and a strong central \textbf{Q branch} ($\Delta J=0$)~[5]. \textbf{A warmer gas populates higher $\boldsymbol{J}$}, so the
+P and R envelopes spread outwards and flatten. The Q branch is asymmetric because the rotational
+constant is slightly larger in the excited state, so its lines fan out to higher $\tilde\nu$.
 }
 
 % =====================================================================
@@ -330,16 +336,12 @@ vibrations matter here. Of the three modes, the \textbf{bend} at $\ResNuQ$\wn{}
 \block{\cotwo{} line spectrum and cross-section}{
 \bodyC
 We take every \cotwo{} transition listed between \ResNuMin{} and \ResNuMax\wn{} in the HITRAN
-database~[3]: its position $\tilde\nu_i$, strength $S_i$ and air-broadened half-width $\gamma_i$.
+database~[3]: its position $\tilde\nu_i$, strength $S_i$ and air-broadened half-width $\gamma_i$. The self-broadened
+width is not needed: \cotwo{} is only 0.04\,\% of the air, so it almost always collides with N$_2$ or O$_2$.
 \par\vspace{\padC}
-\posterfig{fig2_co2_spectrum.png}{0.8}{(a) HITRAN line strengths of the \cotwo{} bending mode at 296\,K.
+\posterfig{fig2_co2_spectrum.png}{0.9}{(a) HITRAN line strengths of the \cotwo{} bending mode at 296\,K.
 (b) Cross-section at 1\,atm from Eq.~(4) (dark blue), \ResBin\wn{} bin averages (black) and the fit of
 Eq.~(5) (red). The side peaks are weaker \cotwo{} bands.}
-\par\vspace{\padC}
-Each vibrational transition also changes the rotational quantum number $J$, splitting the band into
-a \textbf{P branch} ($\Delta J=-1$) below the centre, an \textbf{R branch} ($\Delta J=+1$) above it
-and a strong central \textbf{Q branch} ($\Delta J=0$)~[5].
-
 \par\vspace{\padC}
 \textbf{Collisions with air molecules broaden each line into a Lorentzian}, so the cross-section is the sum
 over all lines~[2,3],
@@ -381,25 +383,33 @@ number density at the surface and $z_0=k_BT_s/M_{\rm air}g\approx8$\,km. The coo
 troposphere, $T_{\rm trop}$, follows from a lapse rate of 6.49\,K\,km$^{-1}$~[2,6]. \textbf{Where \cotwo{} is opaque the Earth emits at
 $\boldsymbol{T_{\rm trop}}$ instead of $\boldsymbol{T_s}$}, removing a notch from the spectrum (Fig.~5), so $T_s$ must rise
 to restore the energy balance.
-\sidefig{fig3_outgoing.png}{0.6}{Outgoing flux at 420\,ppm with the full HITRAN
+\sidefig{fig3_outgoing.png}{0.48}{Outgoing flux at 420\,ppm with the full HITRAN
 cross-section (dark blue) and the fit (red). Dashed and dotted: blackbodies at $T_s$ and
 $T_{\rm trop}$. Grey: no atmosphere.}
 }
 
 \block{Results: surface temperature with \cotwo}{
 \bignumber{accent}{pillred}{Surface temperature with 420\,ppm \cotwo:}{\ResTs\,\textpm\,\ResTsErr\,K}
-\sidefig{fig4_warming.png}{0.6}{$T_s$ against \cotwo{} concentration with the fit (line) and the
+\sidefig{fig4_warming.png}{0.48}{$T_s$ against \cotwo{} concentration with the fit (line) and the
 full HITRAN cross-section (squares). It rises steeply, then slowly once the band centre is opaque.}
-\cotwo{} alone warms the surface by \textbf{\ResWarmPrec\,K}. The full spectrum gives a $T_s$ \ResTsDiff\,K lower,
-as radiation leaks out between the lines, so the choice of cross-section is the larger uncertainty. \textbf{The band centre is already opaque}, so extra
-\cotwo{} only widens the edges of the notch. Doubling it cuts the outgoing flux by \textbf{\ResForcing\Wm}, as detailed models find~[7].
+\cotwo{} alone warms the surface by \textbf{\ResWarmPrec\,K}; the $\pm\ResTsErr$\,K comes from the albedo. The full
+spectrum gives a $T_s$ \ResTsDiff\,K lower, as radiation leaks out between the lines. \textbf{The band centre is
+already opaque}, so extra \cotwo{} only widens the edges of the notch, about \ResEdge\wn{} either side of the
+centre. Doubling it cuts the outgoing flux by \textbf{\ResForcing\Wm}, as detailed models find~[7].
+\textbf{Increasing $\boldsymbol{\tilde\nu_{\max}}$ matters until the line list reaches these edges}: $T_s$ rises from
+\ResTsNuMaxA\,K at 700\wn{} to \ResTsNuMaxC\,K at 800\wn, and is unchanged at \ResNuMax\wn.
+
+\par\vspace{0.3em}
+\textbf{Compared with MODTRAN}~[6] the notch is in the same place, but its floor is warmer than our
+$T_{\rm trop}=\ResTtrop$\,K and its edges are smoother, as MODTRAN uses many layers. \textbf{Its central spike comes
+from the stratosphere}, where the band centre emits to space and the temperature rises with height; our
+single layer has no stratosphere.
 }
 
 \block{Conclusions and further work}{
 \vspace{-0.9em}
 \begin{itemize}\setlength{\itemsep}{0.1em}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
   \item With no atmosphere the Earth would be at \textbf{\boldmath$\ResTearth\pm\ResTerr$\,K}, 33\,K below the observed 288\,K.
-  \item The exponential fit gives $T_s$ within \ResTsDiff\,K of the full HITRAN result.
   \item 420\,ppm of \cotwo{} raises the surface to \textbf{\boldmath$\ResTs$\,K}, a warming of \textbf{\ResWarmPrec\,K}:
         about a third of the greenhouse effect.
   \item Doubling \cotwo{} cuts the outgoing flux by \textbf{\ResForcing\Wm} and adds \textbf{\ResDTEff\,K} before feedbacks.

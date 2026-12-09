@@ -189,6 +189,15 @@ for x in (X_CO2_PRE, X_CO2, 2 * X_CO2):
 Ts_eff, Ts_full = Ts[X_CO2]
 Ts_err = 0.5 * (solve_Ts(wn_wide, sig_eff, X_CO2, ALBEDO - ALBEDO_ERR)
                 - solve_Ts(wn_wide, sig_eff, X_CO2, ALBEDO + ALBEDO_ERR))
+# Does increasing nu_max in the HITRAN file matter? Full HITRAN T_s at 420 ppm with the
+# line list cut off at each nu_max (nu_min fixed at the lower end of the download)
+NU_MAX_TEST = (700, 750, 800, 850)
+Ts_numax = {}
+for nm in NU_MAX_TEST:
+    keep = nu_i <= nm
+    sig_nm = lorentzian_cross_section(wn, nu_i[keep], S_i[keep], gam_i[keep], cutoff=CUTOFF)
+    Ts_numax[nm] = solve_Ts(wn, sig_nm, X_CO2)
+print("nu_max test:", {k: round(v, 2) for k, v in Ts_numax.items()})
 T_trop = tropopause_temperature(Ts_eff)
 OD_peak = column_density(X_CO2) * sig0
 edge = np.log(OD_peak) / r                      # cm^-1 from the centre where OD = 1
@@ -272,6 +281,7 @@ macros = {
     "ResODpeak": f"{OD_peak:.0f}", "ResEdge": f"{edge:.0f}",
     "ResTs": f"{Ts_eff:.1f}", "ResTsErr": f"{Ts_err:.1f}", "ResTsFull": f"{Ts_full:.1f}",
     "ResTtrop": f"{T_trop:.0f}",
+    **{f"ResTsNuMax{tag}": f"{Ts_numax[nm]:.1f}" for tag, nm in zip("ABCD", NU_MAX_TEST)},
     "ResTsPreEff": f"{Ts[X_CO2_PRE][0]:.1f}", "ResTsPreFull": f"{Ts[X_CO2_PRE][1]:.1f}",
     "ResTsDblEff": f"{Ts[2 * X_CO2][0]:.1f}", "ResTsDblFull": f"{Ts[2 * X_CO2][1]:.1f}",
     "ResDTEff": f"{dT_eff:.1f}", "ResDTFull": f"{dT_full:.1f}",
