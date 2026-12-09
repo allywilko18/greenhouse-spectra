@@ -150,12 +150,12 @@
 % Columns 1-3 have less material than column 4, so their text is set a little larger and a
 % small extra space is added between paragraphs, so that every column reaches the bottom.
 % If text changes: lower the size (or pad) of a column that runs off the page, raise it if a gap appears.
-\newcommand{\bodyA}{\fontsize{13.6}{16.6}\selectfont}
-\newcommand{\bodyB}{\fontsize{13.4}{16.2}\selectfont}
+\newcommand{\bodyA}{\fontsize{14.2}{17.4}\selectfont}
+\newcommand{\bodyB}{\fontsize{14.2}{17.4}\selectfont}
 \newcommand{\bodyC}{\fontsize{13.4}{16.2}\selectfont}
-\newlength{\padA}\setlength{\padA}{0.4cm}
-\newlength{\padB}\setlength{\padB}{0.25cm}
-\newlength{\padC}\setlength{\padC}{0.16cm}
+\newlength{\padA}\setlength{\padA}{0.62cm}
+\newlength{\padB}\setlength{\padB}{0.3cm}
+\newlength{\padC}\setlength{\padC}{0.12cm}
 
 % ---------------- Diagrams (drawn once, used inside blocks) --------
 % drawn at A0 scale and shrunk to the column width, so their fonts are set at the A0 sizes
@@ -221,7 +221,7 @@
 \newcommand{\TitleSummary}{%
 With no atmosphere the Earth would sit at \hl{$\ResTearth\pm\ResTerr$\,K}, 33\,K colder than observed.
 Using the measured \cotwo{} absorption spectrum in a single-layer atmosphere, 420\,ppm of \cotwo{} raises
-the surface to \hl{$\ResTs\pm\ResTsErr$\,K}, about a third of that gap. Doubling the \cotwo{} adds a
+the surface to \hl{$\ResTs\pm\ResTsTot$\,K}, about a third of that gap. Doubling the \cotwo{} adds a
 further \hl{\ResDTEff\,K} before feedbacks such as water vapour.}
 
 \begin{document}
@@ -237,12 +237,12 @@ further \hl{\ResDTEff\,K} before feedbacks such as water vapour.}
 % =====================================================================
 \block{Introduction}{
 \bodyA
-The Earth absorbs sunlight, mostly at visible frequencies, and loses heat by emitting infrared.
-\textbf{\cotwo{} absorbs part of that infrared on its way out}, so the surface has to be warmer to
-lose the same energy. Atmospheric \cotwo{} has risen from about 280\,ppm before the industrial
-revolution to more than 420\,ppm today~[1]. Following Wilson and Gea-Banacloche~[2], this poster
-builds a simple model of the effect in three steps: an Earth with no atmosphere, the \cotwo{}
-absorption spectrum from laboratory line data, and the surface temperature with \cotwo{} added.
+The Earth absorbs sunlight, mostly at visible frequencies, and cools by emitting infrared.
+\textbf{\cotwo{} absorbs part of that infrared on its way out}, so the surface must be warmer to
+lose the same energy. \cotwo{} has risen from about 280\,ppm before the industrial revolution to over
+420\,ppm today~[1]. Following Wilson and Gea-Banacloche~[2], we model the effect in three steps: an
+Earth with no atmosphere, the \cotwo{} spectrum from laboratory line data, and the surface
+temperature with \cotwo{} added.
 
 \par\vspace{\padA}
 \begin{center}\resizebox{0.95\linewidth}{!}{\usebox{\balancebox}}\end{center}
@@ -259,8 +259,8 @@ The Sun and Earth are treated as \textbf{blackbodies} with spectral radiance giv
   B_\nu(T) = \frac{2h\nu^3}{c^2}\,\frac{1}{e^{h\nu/k_B T}-1}.
 \end{equation}
 \par\vspace{\padA}
-Integrating over the solid angle of the Sun (radius $R_\sun$, distance $D$) with Lambert's cosine law
-gives the irradiance arriving at the Earth,
+Integrating over the Sun's disc (radius $R_\sun$, distance $D$) with Lambert's cosine law gives the
+irradiance at the Earth,
 \begin{equation}
   I_{\nu,\earth} = \pi\left(\frac{R_\sun}{D}\right)^{2} B_{\nu,\sun}.
 \end{equation}
@@ -301,14 +301,12 @@ linear (top) and log--log (bottom) axes. Areas: Sun (Planck) \ResSplanck\Wm, E49
 \par\vspace{\padB}
 \bignumber{durham}{pillgrey}{Earth's temperature with no atmosphere:}{\ResTearth\,\textpm\,\ResTerr\,K}
 \par\vspace{\padB}
-The Planck spectrum of the Sun integrates to \ResSplanck\Wm, within \ResSdiff\,\% of the
-\ResSEref\Wm{} from the measured E490 spectrum~[4]. The two curves agree in all four panels, so
-the units are right. The $\pm\ResTerr$\,K on $T_\earth$ comes from the uncertainty in
-the albedo.
+The Planck Sun gives \ResSplanck\Wm, within \ResSdiff\,\% of the E490 data~[4], and the curves agree in
+all four panels, so the units are right. The $\pm\ResTerr$\,K comes from the albedo.
 
 \par\vspace{\padB}
-At \ResTearth\,K \textbf{the Earth would be frozen}. This matches the 255\,K usually quoted~[2], but the
-real surface averages 288\,K~[2]. \textbf{The 33\,K difference is the greenhouse effect.}
+At \ResTearth\,K \textbf{the Earth would be frozen}, yet the real surface averages 288\,K~[2].
+\textbf{The 33\,K difference is the greenhouse effect.}
 
 }
 
@@ -319,14 +317,12 @@ real surface averages 288\,K~[2]. \textbf{The 33\,K difference is the greenhouse
 \diagramcaption{The vibrational modes of \cotwo{}. Only vibrations that change the electric dipole
 moment absorb light~[5].}
 \par\vspace{\padB}
-Electronic transitions of \cotwo{} lie in the ultraviolet and pure rotations below 1\,THz, so only
-vibrations matter. The \textbf{bend} at $\ResNuQ$\wn{} ($\ResNuQTHz$\,THz) lies at the peak of
-Earth's emission.
+Electronic transitions lie in the ultraviolet and pure rotations below 1\,THz, so only vibrations
+matter. The \textbf{bend} at $\ResNuQ$\wn{} ($\ResNuQTHz$\,THz) sits at the peak of Earth's emission.
 \par\vspace{\padB}
-Each transition also changes the rotational number $J$, splitting the band (Fig.~4a) into
-a \textbf{P branch} ($\Delta J=-1$) below the centre, an \textbf{R branch} ($\Delta J=+1$) above it
-and a strong central \textbf{Q branch} ($\Delta J=0$)~[5]. \textbf{A warmer gas populates higher $\boldsymbol{J}$}, so the
-P and R envelopes spread outwards and flatten. The Q branch is asymmetric because the rotational
+Each transition also changes $J$, giving a \textbf{P branch} ($\Delta J=-1$), \textbf{Q branch} ($\Delta J=0$)
+and \textbf{R branch} ($\Delta J=+1$) (Fig.~4a)~[5]. \textbf{A warmer gas populates higher $\boldsymbol{J}$},
+spreading and flattening the P and R envelopes. The Q branch is asymmetric because the rotational
 constant is slightly larger in the excited state, so its lines fan out to higher $\tilde\nu$.
 }
 
@@ -335,85 +331,85 @@ constant is slightly larger in the excited state, so its lines fan out to higher
 % =====================================================================
 \block{\cotwo{} line spectrum and cross-section}{
 \bodyC
-We take every \cotwo{} transition listed between \ResNuMin{} and \ResNuMax\wn{} in the HITRAN
-database~[3]: its position $\tilde\nu_i$, strength $S_i$ and air-broadened half-width $\gamma_i$. The self-broadened
-width is not needed: \cotwo{} is only 0.04\,\% of the air, so it almost always collides with N$_2$ or O$_2$.
+We use all \ResNlines{} \cotwo{} lines between \ResNuMin{} and \ResNuMax\wn{} in HITRAN~[3]: position
+$\tilde\nu_i$, strength $S_i$ and air-broadened half-width $\gamma_i$. \textbf{$\boldsymbol{\gamma_{\rm self}}$ is not
+needed}: \cotwo{} is 0.04\,\% of the air, so it almost always collides with N$_2$ or O$_2$.
 \par\vspace{\padC}
-\posterfig{fig2_co2_spectrum.png}{0.9}{(a) HITRAN line strengths of the \cotwo{} bending mode at 296\,K.
-(b) Cross-section at 1\,atm from Eq.~(4) (dark blue), \ResBin\wn{} bin averages (black) and the fit of
-Eq.~(5) (red). The side peaks are weaker \cotwo{} bands.}
+\posterfig{fig2_co2_spectrum.png}{0.9}{(a) HITRAN line strengths of the bending mode at 296\,K.
+(b) Cross-section at 1\,atm from Eq.~(4), with \ResBin\wn{} bin averages and the fit of Eq.~(5).}
 \par\vspace{\padC}
-\textbf{Collisions with air molecules broaden each line into a Lorentzian}, so the cross-section is the sum
-over all lines~[2,3],
+\textbf{Collisions broaden each line into a Lorentzian}, so the cross-section is~[2,3]
 \begin{equation}
   \sigma(\tilde\nu) = \sum_i \frac{S_i}{\pi}\,\frac{\gamma_i}{\gamma_i^{2}+(\tilde\nu-\tilde\nu_i)^{2}} ,
 \end{equation}
-evaluated on a 0.01\wn{} grid ($\gamma_i\approx0.07$\wn{} at 1\,atm), with each line cut off
-\ResCutoff\wn{} from its centre.
+on a 0.01\wn{} grid ($\gamma_i\approx0.07$\wn{} at 1\,atm), each line cut off \ResCutoff\wn{} from its centre.
+\par\vspace{\padC}
+\textbf{Does increasing $\boldsymbol{\tilde\nu_{\max}}$ matter?} Only until the line list reaches the notch edges
+($\pm$\ResEdge\wn, Fig.~5). $T_s$ at 420\,ppm:
+\begin{center}\setlength{\tabcolsep}{0.5em}\renewcommand{\arraystretch}{1.15}%
+\begin{tabular}{l|cccc}
+$\tilde\nu_{\max}$ (cm$^{-1}$) & 700 & 750 & 800 & 850\\ \hline
+$T_s$ (K) & \ResTsNuMaxA & \ResTsNuMaxB & \ResTsNuMaxC & \ResTsNuMaxD
+\end{tabular}\end{center}
 }
 
 \block{Results: fit to the cross-section}{
 \bodyC
-Following Wilson and Gea-Banacloche~[2], the bin-averaged cross-section between \ResFitMin{} and
-\ResFitMax\wn{} is fitted by least squares in $\ln\sigma$ with
+Following~[2], the bin averages between \ResFitMin{} and \ResFitMax\wn{} are fitted by least squares
+in $\ln\sigma$:
 \begin{equation}
   \sigma(\tilde\nu) \approx \sigma_0\,\exp\!\left(-r\,|\tilde\nu-\tilde\nu_0|\right).
 \end{equation}
 \par\vspace{\padC}
 \keyresult{$\sigma_0 = \ResSigZero$\,cm$^2$\\[0.2em] $r = \ResR$\,cm, \quad $\tilde\nu_0 = \ResNuZero$\wn}
 \par\vspace{\padC}
-The fit agrees with the averaged cross-section to within a \textbf{factor of \ResFactor{}} across the fitted
-range, although it does not reproduce the Q-branch peak or the weaker bands. The cross-section falls
-by a factor of $e$ for every \ResEfold\wn{} from the band centre. The model uses the 1\,atm
-cross-section at all heights; higher up, the lower pressure narrows the lines ($\gamma_i\propto p$) and weakens
-the absorption between them.
+The fit matches the averages to within a \textbf{factor of \ResFactor{}}, missing only the Q peak and hot
+bands; $\sigma$ falls by $e$ every \ResEfold\wn. \textbf{Higher up}, lower pressure narrows the lines
+($\gamma_i\propto p$), so more light escapes between them. The model ignores this and uses the 1\,atm
+$\sigma$ at all heights.
 }
 
 % =====================================================================
 \column{0.31}
 % =====================================================================
 \block{Energy balance with \cotwo}{
-Near 20\,THz \textbf{the atmosphere is optically thick}. In the single-layer model of Wilson and
-Gea-Banacloche~[2] the troposphere is isothermal and the radiation leaving the top of the atmosphere is
+Near 20\,THz \textbf{the atmosphere is optically thick}. In the single-layer model~[2] the troposphere is
+isothermal and the radiance leaving the top is
 \begin{equation}
   I^+(\nu) = B(\nu,T_s)\,e^{-OD_s(\nu)} + B(\nu,T_{\rm trop})\left[1-e^{-OD_s(\nu)}\right],
 \end{equation}
-where $OD_s=N_0\,\sigma(\nu)\,z_0$ is the optical depth of the whole column, $N_0$ is the \cotwo{}
-number density at the surface and $z_0=k_BT_s/M_{\rm air}g\approx8$\,km. The cooler top of the
-troposphere, $T_{\rm trop}$, follows from a lapse rate of 6.49\,K\,km$^{-1}$~[2,6]. \textbf{Where \cotwo{} is opaque the Earth emits at
-$\boldsymbol{T_{\rm trop}}$ instead of $\boldsymbol{T_s}$}, removing a notch from the spectrum (Fig.~5), so $T_s$ must rise
-to restore the energy balance.
-\sidefig{fig3_outgoing.png}{0.48}{Outgoing flux at 420\,ppm with the full HITRAN
-cross-section (dark blue) and the fit (red). Dashed and dotted: blackbodies at $T_s$ and
-$T_{\rm trop}$. Grey: no atmosphere.}
+where $OD_s=N_0\,\sigma(\nu)\,z_0$ is the optical depth of the column, $N_0$ the surface \cotwo{} density
+and $z_0=k_BT_s/M_{\rm air}g\approx8$\,km. $T_{\rm trop}$ follows from a lapse rate of
+6.49\,K\,km$^{-1}$ and $\eta=0.75$~[2,6]. \textbf{Where \cotwo{} is opaque the Earth emits at
+$\boldsymbol{T_{\rm trop}}$ instead of $\boldsymbol{T_s}$}, cutting a notch from the spectrum (Fig.~5), so $T_s$ must rise.
+\sidefig{fig3_outgoing.png}{0.67}{Outgoing flux at 420\,ppm: full HITRAN (dark blue), fit (red), and
+blackbodies at $T_s$ (dashed), $T_{\rm trop}$ (dotted) and with no atmosphere (grey). Arrows: extra
+\cotwo{} widens the notch.}
 }
 
 \block{Results: surface temperature with \cotwo}{
-\bignumber{accent}{pillred}{Surface temperature with 420\,ppm \cotwo:}{\ResTs\,\textpm\,\ResTsErr\,K}
-\sidefig{fig4_warming.png}{0.48}{$T_s$ against \cotwo{} concentration with the fit (line) and the
-full HITRAN cross-section (squares). It rises steeply, then slowly once the band centre is opaque.}
-\cotwo{} alone warms the surface by \textbf{\ResWarmPrec\,K}; the $\pm\ResTsErr$\,K comes from the albedo. The full
-spectrum gives a $T_s$ \ResTsDiff\,K lower, as radiation leaks out between the lines. \textbf{The band centre is
-already opaque}, so extra \cotwo{} only widens the edges of the notch, about \ResEdge\wn{} either side of the
-centre. Doubling it cuts the outgoing flux by \textbf{\ResForcing\Wm}, as detailed models find~[7].
-\textbf{Increasing $\boldsymbol{\tilde\nu_{\max}}$ matters until the line list reaches these edges}: $T_s$ rises from
-\ResTsNuMaxA\,K at 700\wn{} to \ResTsNuMaxC\,K at 800\wn, and is unchanged at \ResNuMax\wn.
+\bignumber{accent}{pillred}{Surface temperature with 420\,ppm \cotwo:}{\ResTs\,\textpm\,\ResTsTot\,K}
+\sidefig{fig4_warming.png}{0.67}{$T_s$ against \cotwo{} from the fit (line) and full HITRAN (squares).
+It levels off once the band centre is opaque.}
+\cotwo{} alone warms the surface by \textbf{\ResWarmPrec\,K}. The $\pm\ResTsTot$\,K combines the albedo with the
+full spectrum's \ResTsDiff\,K lower result, as radiation leaks out between lines. Doubling \cotwo{} cuts the
+outgoing flux by \textbf{\ResForcing\Wm}~[7] and adds \textbf{\ResDTEff\,K}: the \textbf{climate sensitivity}
+before feedbacks. \textbf{The largest assumption is $\boldsymbol\eta$}: a warmer \ResTtropEtaLow\,K tropopause
+($\eta=\ResEtaLow$) gives $T_s$ \ResEtaShift\,K lower.
 
 \par\vspace{0.3em}
-\textbf{Compared with MODTRAN}~[6] the notch is in the same place, but its floor is warmer than our
-$T_{\rm trop}=\ResTtrop$\,K and its edges are smoother, as MODTRAN uses many layers. \textbf{Its central spike comes
-from the stratosphere}, where the band centre emits to space and the temperature rises with height; our
-single layer has no stratosphere.
+\textbf{MODTRAN}~[6] shows the same notch with a warmer floor and smoother edges, as it has many
+layers. \textbf{Its central spike comes from the stratosphere}, where the temperature rises with height;
+our single layer has none.
 }
 
 \block{Conclusions and further work}{
 \vspace{-0.9em}
 \begin{itemize}\setlength{\itemsep}{0.1em}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
-  \item With no atmosphere the Earth would be at \textbf{\boldmath$\ResTearth\pm\ResTerr$\,K}, 33\,K below the observed 288\,K.
-  \item 420\,ppm of \cotwo{} raises the surface to \textbf{\boldmath$\ResTs$\,K}, a warming of \textbf{\ResWarmPrec\,K}:
-        about a third of the greenhouse effect.
-  \item Doubling \cotwo{} cuts the outgoing flux by \textbf{\ResForcing\Wm} and adds \textbf{\ResDTEff\,K} before feedbacks.
-  \item With one layer and no water vapour the model stays below 288\,K; adding a stratosphere and water vapour is the next step.
+  \item No atmosphere: \textbf{\boldmath$\ResTearth\pm\ResTerr$\,K}, 33\,K below the observed 288\,K.
+  \item 420\,ppm \cotwo: \textbf{\boldmath$\ResTs\pm\ResTsTot$\,K}, about a third of the greenhouse effect.
+  \item Doubling \cotwo: \textbf{\ResForcing\Wm}, a climate sensitivity of \textbf{\ResDTEff\,K} before feedbacks.
+  \item Largest uncertainty: the tropopause temperature. Next: more layers, water vapour.
 \end{itemize}
 }
 

@@ -153,6 +153,9 @@ for x, lab in [(nu_Q - 22, "P branch\n$\\Delta J=-1$"), (nu_Q, "Q"), (nu_Q + 22,
     a1.text(x * CM_TO_THZ, ytxt, lab, ha="center", va="center", color=ORANGE,
             fontsize=21, fontweight="bold")
 a1.text(0.015, 0.9, "(a)", transform=a1.transAxes, fontsize=22)
+for f_hot in (18.53, 21.62):                    # Q branches of the weaker hot bands
+    a1.text(f_hot, S_i[show].max() * 0.03, "hot\nband", ha="center", va="bottom", color=GREY,
+            fontsize=18, linespacing=0.9)
 wavenumber_axis(a1).tick_params(labelsize=22)
 a1.tick_params(labelsize=22)
 
@@ -199,6 +202,16 @@ for nm in NU_MAX_TEST:
     Ts_numax[nm] = solve_Ts(wn, sig_nm, X_CO2)
 print("nu_max test:", {k: round(v, 2) for k, v in Ts_numax.items()})
 T_trop = tropopause_temperature(Ts_eff)
+# Uncertainty: albedo and choice of cross-section combined in quadrature
+Ts_tot = np.hypot(Ts_err, Ts_eff - Ts_full)
+# Sensitivity to the booklet's eta = 0.75: a warmer, more realistic tropopause
+import greenhouse_spectra.atmosphere as _atm
+ETA_LOW = 0.6
+_eta0, _atm.ETA = _atm.ETA, ETA_LOW
+Ts_eta_low = solve_Ts(wn_wide, sig_eff, X_CO2)
+T_trop_eta_low = tropopause_temperature(Ts_eta_low)
+_atm.ETA = _eta0
+print(f"eta {ETA_LOW}: Ts = {Ts_eta_low:.2f} K, T_trop = {T_trop_eta_low:.1f} K; total err {Ts_tot:.2f} K")
 OD_peak = column_density(X_CO2) * sig0
 edge = np.log(OD_peak) / r                      # cm^-1 from the centre where OD = 1
 dT_eff = Ts[2 * X_CO2][0] - Ts_eff
@@ -233,6 +246,16 @@ ax.set_xlabel("Frequency (THz)")
 ax.set_ylabel("Flux (W m$^{-2}$ THz$^{-1}$)")
 # no legend: printed this small on the A2 poster it would be unreadable; the caption names every line
 wavenumber_axis(ax).xaxis.set_major_locator(MultipleLocator(500))
+# Answers to the booklet questions drawn on the plot: where extra CO2 acts, and MODTRAN's spike
+lo, hi = (nu0 - edge) * CM_TO_THZ, (nu0 + edge) * CM_TO_THZ
+for x0, x1 in ((lo, lo - 4.5), (hi, hi + 4.5)):
+    ax.annotate("", xy=(x1, 1.0), xytext=(x0 + (1.2 if x1 < x0 else -1.2), 1.0),
+                arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2.2, mutation_scale=16))
+floor = float(np.interp(nu0 * CM_TO_THZ, f_thz, bb(T_trop)))
+ax.annotate("MODTRAN spike:\nwarm stratosphere", xy=(nu0 * CM_TO_THZ, floor + 0.4),
+            xytext=(49.5, 11.4), fontsize=14, color=GREY, va="center", ha="right",
+            arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.6, mutation_scale=14,
+                            connectionstyle="arc3,rad=0.2"))
 fig.savefig(os.path.join(OUT, "fig3_outgoing.png"), bbox_inches="tight")
 plt.close(fig)
 
@@ -280,7 +303,9 @@ macros = {
     "ResFitMin": "600", "ResFitMax": "735", "ResBin": "5", "ResCutoff": f"{CUTOFF:.0f}",
     "ResODpeak": f"{OD_peak:.0f}", "ResEdge": f"{edge:.0f}",
     "ResTs": f"{Ts_eff:.1f}", "ResTsErr": f"{Ts_err:.1f}", "ResTsFull": f"{Ts_full:.1f}",
-    "ResTtrop": f"{T_trop:.0f}",
+    "ResTtrop": f"{T_trop:.0f}", "ResTsTot": f"{Ts_tot:.1f}",
+    "ResEtaLow": f"{ETA_LOW}", "ResTsEtaLow": f"{Ts_eta_low:.1f}", "ResTtropEtaLow": f"{T_trop_eta_low:.0f}",
+    "ResEtaShift": f"{Ts_eff - Ts_eta_low:.1f}",
     **{f"ResTsNuMax{tag}": f"{Ts_numax[nm]:.1f}" for tag, nm in zip("ABCD", NU_MAX_TEST)},
     "ResTsPreEff": f"{Ts[X_CO2_PRE][0]:.1f}", "ResTsPreFull": f"{Ts[X_CO2_PRE][1]:.1f}",
     "ResTsDblEff": f"{Ts[2 * X_CO2][0]:.1f}", "ResTsDblFull": f"{Ts[2 * X_CO2][1]:.1f}",
