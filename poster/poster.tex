@@ -1,14 +1,28 @@
 % =====================================================================
 %  Computational Physics poster -- Climate physics milestone (all three
-%  deliverables).  Landscape A0, tikzposter, compile with pdfLaTeX.
+%  deliverables).  Landscape A2, tikzposter, compile with pdfLaTeX.
 %
 %  Figures and every number come from make_figures.py, which writes
 %     figures/fig1_energy_balance.png   figures/fig2_co2_spectrum.png
-%     figures/fig3_outgoing.png         figures/results.tex
+%     figures/fig3_outgoing.png         figures/fig4_warming.png
+%     figures/results.tex
 %  Until those files are uploaded, grey boxes and red "??" are shown.
 % =====================================================================
-\documentclass[20pt, a0paper, landscape, margin=0mm, innermargin=12mm,
-               blockverticalspace=6mm, colspace=12mm, subcolspace=8mm]{tikzposter}
+\documentclass[12pt, a2paper, landscape, margin=0mm, innermargin=6mm,
+               blockverticalspace=3mm, colspace=6mm, subcolspace=4mm]{tikzposter}
+% Font sizes for A2 (half of the usual A0 sizes, so the poster reads the same at A2)
+\makeatletter
+\renewcommand{\tiny}{\fontsize{5}{5.5}\selectfont}
+\renewcommand{\scriptsize}{\fontsize{6}{7}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{7.2}{8.5}\selectfont}
+\renewcommand{\small}{\fontsize{8.64}{11}\selectfont}
+\renewcommand{\normalsize}{\fontsize{10.37}{12.5}\selectfont}
+\renewcommand{\large}{\fontsize{12.44}{15}\selectfont}
+\renewcommand{\Large}{\fontsize{14.93}{17.5}\selectfont}
+\renewcommand{\LARGE}{\fontsize{17.92}{20.5}\selectfont}
+\renewcommand{\huge}{\fontsize{21.5}{26}\selectfont}
+\renewcommand{\Huge}{\fontsize{25.8}{31.5}\selectfont}
+\makeatother
 
 \usepackage{amsmath, amssymb, graphicx, xcolor}
 \usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}
@@ -16,36 +30,65 @@
 \tikzposterlatexaffectionproofoff
 \graphicspath{{figures/}}
 
-% ---------------- Colours ------------------------------------------
-\definecolor{durham}{HTML}{68246D}
-\definecolor{accent}{HTML}{D9531E}
-\definecolor{skyblue}{HTML}{1F6FB2}
-\definecolor{paper}{HTML}{F7F5F8}
-\definecolor{ink}{HTML}{222222}
+% ---------------- Colours (blue banner + red highlight) --------------
+\definecolor{durham}{HTML}{1F3C88}      % navy: headings, main data
+\definecolor{accent}{HTML}{C62828}      % red: CO2 results and fits
+\definecolor{skyblue}{HTML}{2E8BD0}     % Earth
+\definecolor{bannerA}{HTML}{1F3C88}\definecolor{bannerB}{HTML}{3F6FC8}
+\definecolor{bgtop}{HTML}{E9EEF8}\definecolor{bgbottom}{HTML}{D3DDF0}
+\definecolor{pillgrey}{HTML}{E4E8F1}\definecolor{pillred}{HTML}{F6E7DA}
+\definecolor{ink}{HTML}{1E1E1E}
 \definecolorstyle{ClimateStyle}{}{
-  \colorlet{backgroundcolor}{paper}   \colorlet{framecolor}{durham}
-  \colorlet{titlefgcolor}{white}      \colorlet{titlebgcolor}{durham}
-  \colorlet{blocktitlebgcolor}{durham}\colorlet{blocktitlefgcolor}{white}
+  \colorlet{backgroundcolor}{bgtop}   \colorlet{framecolor}{durham!25}
+  \colorlet{titlefgcolor}{white}      \colorlet{titlebgcolor}{bannerA}
+  \colorlet{blocktitlebgcolor}{white} \colorlet{blocktitlefgcolor}{durham}
   \colorlet{blockbodybgcolor}{white}  \colorlet{blockbodyfgcolor}{ink}
   \colorlet{innerblocktitlebgcolor}{accent}\colorlet{innerblocktitlefgcolor}{white}
   \colorlet{innerblockbodybgcolor}{accent!8}\colorlet{innerblockbodyfgcolor}{ink}
   \colorlet{notefgcolor}{ink}\colorlet{notebgcolor}{accent!15}\colorlet{notefrcolor}{accent}
 }
 \usecolorstyle{ClimateStyle}
-\usebackgroundstyle{Default}\usetitlestyle{Filled}
-\useblockstyle{Default}\useinnerblockstyle{Default}
+
+% Soft blue-grey page, gradient title banner, white rounded cards with a drop shadow
+\definebackgroundstyle{Soft}{%
+  \shade[top color=bgtop, bottom color=bgbottom] (bottomleft) rectangle (topright);}
+\definetitlestyle{Banner}{width=\paperwidth, roundedcorners=0, linewidth=0pt, innersep=6mm,
+  titletotopverticalspace=0mm, titlegraphictotitledistance=0pt}{%
+  \shade[left color=bannerA, right color=bannerB]
+    (\titleposleft,\titleposbottom) rectangle (\titleposright,\titlepostop);
+  % translucent rounded box behind the summary (centred under the title text)
+  \coordinate (sumc) at ($(\titleposleft,\titleposbottom)!0.5!(\titleposright,\titleposbottom)+(2.5cm,0)$);
+  \fill[white, fill opacity=0.16, rounded corners=0.7cm]
+    ($(sumc)+(-24.25cm,0.65cm)$) rectangle ($(sumc)+(24.25cm,{1.5cm+\sumH})$);}
+\defineblockstyle{Card}{titlewidthscale=1, bodywidthscale=1, titlecenter,
+  titleoffsetx=0pt, titleoffsety=0pt, bodyoffsetx=0pt, bodyoffsety=0pt,
+  bodyverticalshift=-0.6cm, roundedcorners=14, linewidth=0.06cm,
+  titleinnersep=0.35cm, bodyinnersep=0.5cm}{%
+  \ifBlockHasTitle
+    \coordinate (cardtop) at (blocktitle.north east);
+  \else
+    \coordinate (cardtop) at (blockbody.north east);
+  \fi
+  \fill[black!22, rounded corners=\blockroundedcorners]
+    ($(blockbody.south west)+(0.175,-0.175)$) rectangle ($(cardtop)+(0.175,-0.175)$);
+  \draw[framecolor, fill=white, line width=\blocklinewidth, rounded corners=\blockroundedcorners]
+    (blockbody.south west) rectangle (cardtop);}
+\usebackgroundstyle{Soft}\usetitlestyle{Banner}
+\useblockstyle{Card}\useinnerblockstyle{Default}
 
 \makeatletter
 \settitle{%
-  \begin{minipage}[c]{14cm}\centering
-    \IfFileExists{figures/durham_logo.png}{\includegraphics[width=12cm]{durham_logo.png}}{\mbox{}}
+  \begin{minipage}[b]{7cm}\centering
+    \IfFileExists{figures/durham_logo.png}{\includegraphics[width=6.5cm]{durham_logo.png}\\[0.6em]}%
+      {{\color{white}\fontsize{22}{25}\selectfont\rmfamily Durham\\[0.1em]\fontsize{15}{18}\selectfont University\par}\vspace{0.8em}}
+    {\color{white}\Large\bfseries \@author\par}
   \end{minipage}%
-  \begin{minipage}[c]{84cm}\centering
-    {\color{titlefgcolor}\fontsize{80}{94}\selectfont\bfseries \@title\par}
-    \vspace{0.5em}
-    {\color{titlefgcolor}\LARGE \@author\par}
-  \end{minipage}%
-  \begin{minipage}[c]{14cm}\mbox{}\end{minipage}}
+  \hspace{0.5cm}%
+  \begin{minipage}[b]{48cm}\centering
+    {\color{white}\fontsize{48}{55}\selectfont\bfseries \@title\par}
+    \vspace{0.75cm}
+    \usebox{\summarybox}\par\vspace{0.4cm}
+  \end{minipage}}
 \makeatother
 
 % ---------------- Numbers from make_figures.py ----------------------
@@ -65,36 +108,67 @@
 \providecommand{\ResTsPreEff}{\missing}\providecommand{\ResTsPreFull}{\missing}
 \providecommand{\ResTsDblEff}{\missing}\providecommand{\ResTsDblFull}{\missing}
 \providecommand{\ResDTEff}{\missing}\providecommand{\ResDTFull}{\missing}\providecommand{\ResDTpreEff}{\missing}
-\providecommand{\ResWarm}{\missing}\providecommand{\ResForcing}{\missing}
+\providecommand{\ResWarm}{\missing}\providecommand{\ResTsDiff}{\missing}\providecommand{\ResWarmPrec}{\missing}\providecommand{\ResForcing}{\missing}
 
 % ---------------- Helpers ------------------------------------------
+\newcommand{\figimage}[2]{%
+  \IfFileExists{figures/#1}{\includegraphics[width=#2\linewidth]{#1}}{%
+    \fcolorbox{gray}{gray!12}{\parbox[c][0.6\dimexpr #2\linewidth][c]{#2\linewidth}{%
+      \centering\color{gray}\Large run \texttt{make\_figures.py}, then upload\\[0.3em]
+      \texttt{figures/\detokenize{#1}}}}}}
+% figure captions: larger than the usual small print, as they carry key information
+\newcommand{\captionfont}{\fontsize{10.5}{12.75}\selectfont}
+\newcommand{\figlabel}{\textbf{\color{durham}Fig.~\thefigurecounter:}}
+% figure with the caption underneath
 \newcommand{\posterfig}[3]{%
   \par\vspace{0.3em}\refstepcounter{figurecounter}%
-  \begin{center}
-    \IfFileExists{figures/#1}{\includegraphics[width=#2\linewidth]{#1}}{%
-      \fcolorbox{gray}{gray!12}{\parbox[c][0.6\dimexpr #2\linewidth][c]{#2\linewidth}{%
-        \centering\color{gray}\Large run \texttt{make\_figures.py}, then upload\\[0.3em]
-        \texttt{figures/\detokenize{#1}}}}}
-  \end{center}\vspace{0.1em}
-  {\normalsize\textbf{\color{durham}Figure~\thefigurecounter:} #3\par}\vspace{0.3em}}
+  \begin{center}\figimage{#1}{#2}\end{center}\vspace{0.1em}
+  {\captionfont\figlabel{} #3\par}\vspace{0.4em}}
+% figure with the caption beside it (as on the prize-winning posters)
+\newcommand{\sidefig}[3]{%
+  \par\vspace{0.4em}\refstepcounter{figurecounter}%
+  \noindent\begin{minipage}[c]{#2\linewidth}\figimage{#1}{1}\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr 0.97\linewidth-#2\linewidth}\captionfont\raggedright\figlabel{} #3\end{minipage}\par\vspace{0.5em}}
 \newcommand{\diagramcaption}[1]{\refstepcounter{figurecounter}%
-  {\normalsize\textbf{\color{durham}Figure~\thefigurecounter:} #1\par}\vspace{0.3em}}
-\newcommand{\keyresult}[1]{\begin{center}\colorbox{accent!12}{\parbox{0.94\linewidth}{%
-  \centering\vspace{0.25em}\Large\bfseries\boldmath\color{accent!80!black} #1\vspace{0.25em}}}\end{center}}
+  {\captionfont\figlabel{} #1\par}\vspace{0.3em}}
+% headline number: bold coloured label, then the value in a big rounded pill
+\newsavebox{\numbox}
+\newcommand{\bignumber}[5][]{% #1 optional note, #2 colour, #3 pill colour, #4 label, #5 value
+  \sbox{\numbox}{\pgfinterruptpicture\normalfont\fontsize{32}{36}\selectfont\bfseries\boldmath\color{#2}#5\endpgfinterruptpicture}% (\boldmath fails inside tikz)
+  \begin{center}{\large\bfseries\boldmath\color{#2}#4}\\[0.35em]
+  \begin{tikzpicture}\node[fill=#3, rounded corners=0.55cm, inner xsep=1.75cm, inner ysep=0.275cm]
+    {\usebox{\numbox}};\end{tikzpicture}%
+  \if\relax\detokenize{#1}\relax\else\\[0.2em]{\captionfont #1}\fi
+  \end{center}\vspace{-0.3em}}
+\newcommand{\keyresult}[1]{\begin{center}\colorbox{pillgrey}{\parbox{0.94\linewidth}{%
+  \centering\vspace{0.3em}\large\bfseries\boldmath\color{durham} #1\vspace{0.3em}}}\end{center}}
 \newcommand{\sun}{\odot}\newcommand{\earth}{\oplus}
 \newcommand{\cotwo}{CO$_2$}
 \newcommand{\wn}{\,cm$^{-1}$}
 \newcommand{\Wm}{\,W\,m$^{-2}$}
 
+% Columns 1-3 have less material than column 4, so their text is set a little larger and a
+% small extra space is added between paragraphs, so that every column reaches the bottom.
+% If text changes: lower the size (or pad) of a column that runs off the page, raise it if a gap appears.
+\newcommand{\bodyA}{\fontsize{13.6}{16.6}\selectfont}
+\newcommand{\bodyB}{\fontsize{14.0}{17.0}\selectfont}
+\newcommand{\bodyC}{\fontsize{13.4}{16.2}\selectfont}
+\newlength{\padA}\setlength{\padA}{0.4cm}
+\newlength{\padB}\setlength{\padB}{0.88cm}
+\newlength{\padC}\setlength{\padC}{0.16cm}
+
 % ---------------- Diagrams (drawn once, used inside blocks) --------
+% drawn at A0 scale and shrunk to the column width, so their fonts are set at the A0 sizes
+\newcommand{\dnormal}{\fontsize{20.74}{25}\selectfont}
+\newcommand{\dlarge}{\fontsize{24.88}{30}\selectfont}
 \newsavebox{\balancebox}
 \savebox{\balancebox}{%
-\begin{tikzpicture}[x=1cm,y=1cm, >={Stealth[length=7mm,width=5mm]}, font=\normalsize\sffamily]
+\begin{tikzpicture}[x=1cm,y=1cm, >={Stealth[length=7mm,width=5mm]}, font=\dnormal\sffamily]
   \fill[accent!85!yellow] (0,0) circle (1.9);
-  \node[white,font=\large\bfseries\sffamily] at (0,0) {Sun};
+  \node[white,font=\dlarge\bfseries\sffamily] at (0,0) {Sun};
   \node[below,align=center] at (0,-2.0) {$T_\sun=5770$\,K};
   \fill[skyblue] (15.5,0) circle (1.5);
-  \node[white,font=\large\bfseries\sffamily] at (15.5,0) {Earth};
+  \node[white,font=\dlarge\bfseries\sffamily] at (15.5,0) {Earth};
   \node[below,align=center] at (15.5,-1.6) {$T_\earth=\,$?};
   \draw[->,line width=3.2mm,accent!85!yellow] (2.4,0) -- (13.6,0);
   \node[above,align=center] at (8,0.35) {visible sunlight in};
@@ -107,27 +181,27 @@
   \node[align=left,durham] at (21.6,2.6) {infrared\\out};
 \end{tikzpicture}}
 
-\newcommand{\Oatom}[1]{\fill[accent] #1 circle (0.62); \node[white,font=\normalsize\bfseries\sffamily] at #1 {O};}
-\newcommand{\Catom}[1]{\fill[ink!80] #1 circle (0.62); \node[white,font=\normalsize\bfseries\sffamily] at #1 {C};}
+\newcommand{\Oatom}[1]{\fill[accent] #1 circle (0.62); \node[white,font=\dnormal\bfseries\sffamily] at #1 {O};}
+\newcommand{\Catom}[1]{\fill[ink!80] #1 circle (0.62); \node[white,font=\dnormal\bfseries\sffamily] at #1 {C};}
 \newsavebox{\modesbox}
 \savebox{\modesbox}{%
-\begin{tikzpicture}[x=1cm,y=1cm, >={Stealth[length=5mm,width=4mm]}, font=\normalsize\sffamily]
+\begin{tikzpicture}[x=1cm,y=1cm, >={Stealth[length=5mm,width=4mm]}, font=\dnormal\sffamily]
   \begin{scope}[shift={(0,0)}]
     \draw[line width=1.2mm,gray] (-2.2,0)--(2.2,0);
     \Oatom{(-2.2,0)} \Catom{(0,0)} \Oatom{(2.2,0)}
     \draw[->,line width=1.2mm,durham] (-2.9,0)--(-4.1,0);
     \draw[->,line width=1.2mm,durham] (2.9,0)--(4.1,0);
-    \node[align=center] at (0,-1.45) {symmetric stretch};
-    \node[align=center,gray] at (0,-3.0) {40\,THz, no dipole:\\ IR inactive};
+    \node[align=center,font=\dlarge\sffamily] at (0,-1.45) {symmetric stretch};
+    \node[align=center,ink!75,font=\dlarge\sffamily] at (0,-3.1) {40\,THz, no dipole:\\ IR inactive};
   \end{scope}
   \begin{scope}[shift={(10.8,0)}]
-    \fill[accent!12] (-4.3,-4.0) rectangle (4.3,-0.95);
+    \fill[accent!12] (-4.6,-4.3) rectangle (4.6,-0.95);
     \draw[line width=1.2mm,gray] (-2.2,0.35)--(0,-0.1)--(2.2,0.35);
     \Oatom{(-2.2,0.35)} \Catom{(0,-0.1)} \Oatom{(2.2,0.35)}
     \draw[->,line width=1.2mm,durham] (-2.2,1.1)--(-2.2,2.1);
     \draw[->,line width=1.2mm,durham] (2.2,1.1)--(2.2,2.1);
-    \node[align=center,font=\normalsize\bfseries\sffamily] at (0,-1.45) {bend};
-    \node[align=center,accent!80!black] at (0,-3.0) {\textbf{20\,THz}: at the peak\\ of Earth's emission};
+    \node[align=center,font=\dlarge\bfseries\sffamily] at (0,-1.45) {bend};
+    \node[align=center,accent!80!black,font=\dlarge\sffamily] at (0,-3.1) {\textbf{20\,THz}: at the peak\\ of Earth's emission};
   \end{scope}
   \begin{scope}[shift={(21.6,0)}]
     \draw[line width=1.2mm,gray] (-2.2,0)--(2.2,0);
@@ -135,77 +209,74 @@
     \draw[->,line width=1.2mm,durham] (-2.9,0)--(-4.1,0);
     \draw[->,line width=1.2mm,durham] (-0.6,0.95)--(0.6,0.95);
     \draw[->,line width=1.2mm,durham] (2.9,0.95)--(1.7,0.95);
-    \node[align=center] at (0,-1.45) {asymmetric stretch};
-    \node[align=center,gray] at (0,-3.0) {70\,THz: in the weak\\ tail of the emission};
+    \node[align=center,font=\dlarge\sffamily] at (0,-1.45) {asymmetric stretch};
+    \node[align=center,ink!75,font=\dlarge\sffamily] at (0,-3.1) {70\,THz: in the weak\\ tail of the emission};
   \end{scope}
 \end{tikzpicture}}
 
-% ---------------- Title --------------------------------------------
+% ---------------- Title and summary --------------------------------
 \title{Earth's Energy Balance and the Absorption Spectrum of CO$_2$}
-\author{Alex Wilkinson \quad|\quad Department of Physics, Durham University \quad|\quad December 2026}
+\author{Alex Wilkinson\\[0.2em]\normalfont\large Department of Physics}
+\newcommand{\hl}[1]{\textcolor{yellow!70!orange!60}{#1}}
+\newcommand{\TitleSummary}{%
+With no atmosphere the Earth would sit at \hl{$\ResTearth\pm\ResTerr$\,K}, 33\,K colder than observed.
+Using the measured \cotwo{} absorption spectrum in a single-layer atmosphere, 420\,ppm of \cotwo{} raises
+the surface to \hl{$\ResTs\pm\ResTsErr$\,K}, about a third of that gap. Doubling the \cotwo{} adds a
+further \hl{\ResDTEff\,K} before feedbacks such as water vapour.}
 
 \begin{document}
-\maketitle[width=0.98\paperwidth, titletotopverticalspace=5mm, titletoblockverticalspace=5mm, roundedcorners=0, innersep=10mm]
-
-% ---------------- Summary strip ------------------------------------
-\block[roundedcorners=0]{}{%
-\normalsize
-This poster presents a simple model of the Earth's energy balance. Treating the Sun and the Earth as
-blackbodies, the equilibrium temperature of an Earth with no atmosphere is found to be
-\textbf{\color{accent}$T_\earth=\ResTearth\pm\ResTerr$\,K}, compared with the observed 288\,K.
-The absorption cross-section of the \cotwo{} bending mode near 20\,THz is then calculated from \ResNlines{}
-HITRAN transitions and fitted with an exponential function. Using this cross-section in a single-layer
-model of the atmosphere, 420\,ppm of \cotwo{} raises the surface temperature to
-\textbf{\color{accent}$T_s=\ResTs\pm\ResTsErr$\,K}, and doubling the \cotwo{} adds a further
-\textbf{\color{accent}\ResDTEff\,K}.
-\vspace{-0.4em}}
+% summary text, measured here so the banner style can draw the rounded box behind it
+\newsavebox{\summarybox}\newlength{\sumH}
+\sbox{\summarybox}{\pgfinterruptpicture\normalfont\parbox{46.5cm}{\centering\color{white}\Large\bfseries\boldmath\TitleSummary}\endpgfinterruptpicture}
+\setlength{\sumH}{\dimexpr\ht\summarybox+\dp\summarybox\relax}
+\maketitle[width=\paperwidth, titletotopverticalspace=0mm, titletoblockverticalspace=3mm, roundedcorners=0, innersep=7mm]
 
 \begin{columns}
 % =====================================================================
-\column{0.25}
+\column{0.23}
 % =====================================================================
 \block{Introduction}{
-Atmospheric \cotwo{} has risen from about 280\,ppm before the industrial revolution to more than
-420\,ppm today~[1]. How much warming this causes, the \textbf{climate sensitivity}, is still
-debated, and some of the latest climate models predict more warming than the evidence
-supports~[2]. Here we go back to the underlying physics and build the calculation from first
-principles, following Wilson and Gea-Banacloche~[3].
+\bodyA
+The Earth absorbs sunlight, mostly at visible frequencies, and loses heat by emitting infrared.
+\textbf{\cotwo{} absorbs part of that infrared on its way out}, so the surface has to be warmer to
+lose the same energy. Atmospheric \cotwo{} has risen from about 280\,ppm before the industrial
+revolution to more than 420\,ppm today~[1]. Following Wilson and Gea-Banacloche~[2], this poster
+builds a simple model of the effect in three steps: an Earth with no atmosphere, the \cotwo{}
+absorption spectrum from laboratory line data, and the surface temperature with \cotwo{} added.
 
-\begin{center}\resizebox{0.74\linewidth}{!}{\usebox{\balancebox}}\end{center}
+\par\vspace{\padA}
+\begin{center}\resizebox{0.95\linewidth}{!}{\usebox{\balancebox}}\end{center}
 \diagramcaption{The planet settles at the temperature where the infrared it emits
 balances the sunlight it absorbs.}
 
-\textbf{Objectives of this poster}
-\begin{enumerate}
-  \item Find the equilibrium temperature of an Earth with no atmosphere.
-  \item Build and parametrise the infrared absorption spectrum of \cotwo{} from laboratory line data.
-  \item Find the surface temperature when \cotwo{} is added to the atmosphere.
-\end{enumerate}
+
 }
 
-\block{1.\ Energy balance without an atmosphere}{
-The Sun and Earth are treated as blackbodies with spectral radiance given by Planck's law,
+\block{Energy balance without an atmosphere}{
+\bodyA
+The Sun and Earth are treated as \textbf{blackbodies} with spectral radiance given by Planck's law,
 \begin{equation}
   B_\nu(T) = \frac{2h\nu^3}{c^2}\,\frac{1}{e^{h\nu/k_B T}-1}.
 \end{equation}
+\par\vspace{\padA}
 Integrating over the solid angle of the Sun (radius $R_\sun$, distance $D$) with Lambert's cosine law
 gives the irradiance arriving at the Earth,
 \begin{equation}
   I_{\nu,\earth} = \pi\left(\frac{R_\sun}{D}\right)^{2} B_{\nu,\sun}.
 \end{equation}
-The Earth reflects a fraction $\alpha=0.296\pm0.002$ (the albedo~[7]) and emits from its whole
-surface, so in equilibrium
+\par\vspace{\padA}
+The Earth reflects a fraction $\alpha=0.296\pm0.002$ (the albedo~[6]) and \textbf{emits from its whole
+surface}, so in equilibrium
 \begin{equation}
   (1-\alpha)\int_0^\infty I_{\nu,\earth}\,\mathrm{d}\nu = 4\pi\int_0^\infty B_{\nu,\earth}\,\mathrm{d}\nu .
 \end{equation}
 }
 
 \block{References}{
-\footnotesize
+\small
 \begin{enumerate}
-  \renewcommand{\labelenumi}{[\arabic{enumi}]}\setlength{\itemsep}{0.05em}
+  \renewcommand{\labelenumi}{[\arabic{enumi}]}\setlength{\itemsep}{0.25em}
   \item NOAA Global Monitoring Laboratory, \emph{Trends in Atmospheric Carbon Dioxide}, gml.noaa.gov/ccgg/trends (accessed Nov.\ 2026).
-  \item Z.~Hausfather \emph{et al.}, \emph{Nature} \textbf{605}, 26 (2022).
   \item D.~J.~Wilson and J.~Gea-Banacloche, \emph{Am.\ J.\ Phys.}\ \textbf{80}, 306 (2012).
   \item HITRANonline line-by-line search, hitran.org/lbl (accessed Dec.\ 2026); I.~E.~Gordon \emph{et al.}, \emph{J.\ Quant.\ Spectrosc.\ Radiat.\ Transf.}\ \textbf{277}, 107949 (2022).
   \item ASTM E490-00a zero-air-mass solar spectral irradiance tables, NREL, nrel.gov/grid/solar-resource/spectra-astm-e490.html (accessed Nov.\ 2026).
@@ -213,63 +284,65 @@ surface, so in equilibrium
   \item Durham Physics, \emph{Computational Physics Project Booklet}, Ch.~15 (2026).
   \item G.~Myhre \emph{et al.}, \emph{Geophys.\ Res.\ Lett.}\ \textbf{25}, 2715 (1998).
 \end{enumerate}
+\vspace{0.3em}
+\textbf{Generative AI} was used in this project to help format the poster layout, generate the
+conceptual diagrams of the theory (Figs.~1 and~3), write plotting code and edit the wording of some
+text. All AI output was checked by the author.
 }
 
 % =====================================================================
-\column{0.25}
+\column{0.23}
 % =====================================================================
 \block{Results: temperature with no atmosphere}{
-\posterfig{fig1_energy_balance.png}{0.93}{Sunlight arriving at the Earth and the infrared emitted by
-an airless Earth, against frequency (left) and wavelength (right), on linear (top) and log--log
-(bottom) axes. Areas under the curves: Sun (Planck) \ResSplanck\Wm; Sun (E490 data~[5])
-\ResSEref\Wm; Earth \ResFabs\Wm, equal to $(1-\alpha)/4$ of the incoming Planck area.
-Orange band: the \cotwo{} bending mode.}
-\keyresult{No atmosphere: \quad $T_\earth = \ResTearth \pm \ResTerr$\,K}
+\bodyB
+\posterfig{fig1_energy_balance.png}{1.0}{Sunlight reaching the Earth and infrared from an airless Earth, on
+linear (top) and log--log (bottom) axes. Areas: Sun (Planck) \ResSplanck\Wm, E490 data~[4]
+\ResSEref\Wm, Earth \ResFabs\Wm{} $=(1-\alpha)/4$ of the incoming. Red band: the \cotwo{} bending mode.}
+\par\vspace{\padB}
+\bignumber{durham}{pillgrey}{Earth's temperature with no atmosphere:}{\ResTearth\,\textpm\,\ResTerr\,K}
+\par\vspace{\padB}
 The Planck spectrum of the Sun integrates to \ResSplanck\Wm, within \ResSdiff\,\% of the
-\ResSEref\Wm{} from the measured E490 spectrum~[5]. The two curves agree in all four panels, so
+\ResSEref\Wm{} from the measured E490 spectrum~[4]. The two curves agree in all four panels, so
 the units in the code are right. The $\pm\ResTerr$\,K on $T_\earth$ comes from the uncertainty in
 the albedo.
 
-\vspace{0.4em}
-At \ResTearth\,K the Earth would be frozen. This matches the 255\,K usually quoted~[3], but the
-real surface averages 288\,K~[3]. The 33\,K difference is the greenhouse effect.
+\par\vspace{\padB}
+At \ResTearth\,K \textbf{the Earth would be frozen}. This matches the 255\,K usually quoted~[2], but the
+real surface averages 288\,K~[2]. \textbf{The 33\,K difference is the greenhouse effect.}
 
-\vspace{0.4em}
-Sunlight and the Earth's infrared sit at very different frequencies, so an atmosphere can let
-sunlight in while absorbing the infrared on its way out.
 }
 
-\block{2.\ Vibrational modes of \cotwo}{
+\block{Vibrational modes of \cotwo}{
+\bodyB
+\par\vspace{\padB}
 \begin{center}\resizebox{0.99\linewidth}{!}{\usebox{\modesbox}}\end{center}
 \diagramcaption{The vibrational modes of \cotwo{}. Only vibrations that change the electric dipole
-moment absorb light~[6].}
+moment absorb light~[5].}
+\par\vspace{\padB}
 Electronic transitions of \cotwo{} lie in the ultraviolet and pure rotations below 1\,THz, so only
 vibrations matter here. Of the three modes, the \textbf{bend} at $\ResNuQ$\wn{}
 ($\ResNuQTHz$\,THz) lies right at the peak of the Earth's emission and dominates the greenhouse effect.
 }
 
 % =====================================================================
-\column{0.25}
+\column{0.23}
 % =====================================================================
 \block{\cotwo{} line spectrum and cross-section}{
+\bodyC
 We take every \cotwo{} transition listed between \ResNuMin{} and \ResNuMax\wn{} in the HITRAN
-database~[4]: its position $\tilde\nu_i$, strength $S_i$ and air-broadened half-width $\gamma_i$.
-Self-broadening is neglected because at 0.04\,\% abundance a \cotwo{} molecule almost always
-collides with N$_2$ or O$_2$.
-\posterfig{fig2_co2_spectrum.png}{0.68}{(a) Stick spectrum of the \cotwo{} bending mode at 296\,K:
-each HITRAN transition is one vertical line of height $S_i$. (b) Cross-section at 1\,atm from
-Eq.~(4) (purple), its average in \ResBin\wn{} bins (black) and the fit of Eq.~(5) (orange). The
-smaller peaks near 18.5 and 21.6\,THz are weaker bands of \cotwo{}.}
-Each vibrational transition also changes the rotational quantum number $J$, which splits the band
-into three branches~[6]. In the \textbf{P branch} ($\Delta J=-1$) the lines lie below the band
-centre and in the \textbf{R branch} ($\Delta J=+1$) they lie above it. In the \textbf{Q branch}
-($\Delta J=0$) the lines almost coincide, giving the strong central peak. Line strengths follow
-the population of the starting rotational level, so a warmer gas gives a wider envelope. The Q branch
-is asymmetric because the rotational constant differs slightly between the two vibrational states.
+database~[3]: its position $\tilde\nu_i$, strength $S_i$ and air-broadened half-width $\gamma_i$.
+\par\vspace{\padC}
+\posterfig{fig2_co2_spectrum.png}{0.8}{(a) HITRAN line strengths of the \cotwo{} bending mode at 296\,K.
+(b) Cross-section at 1\,atm from Eq.~(4) (dark blue), \ResBin\wn{} bin averages (black) and the fit of
+Eq.~(5) (red). The side peaks are weaker \cotwo{} bands.}
+\par\vspace{\padC}
+Each vibrational transition also changes the rotational quantum number $J$, splitting the band into
+a \textbf{P branch} ($\Delta J=-1$) below the centre, an \textbf{R branch} ($\Delta J=+1$) above it
+and a strong central \textbf{Q branch} ($\Delta J=0$)~[5].
 
-\vspace{0.4em}
-Collisions with air molecules broaden each line into a Lorentzian, so the cross-section is the sum
-over all lines~[3,4],
+\par\vspace{\padC}
+\textbf{Collisions with air molecules broaden each line into a Lorentzian}, so the cross-section is the sum
+over all lines~[2,3],
 \begin{equation}
   \sigma(\tilde\nu) = \sum_i \frac{S_i}{\pi}\,\frac{\gamma_i}{\gamma_i^{2}+(\tilde\nu-\tilde\nu_i)^{2}} ,
 \end{equation}
@@ -278,68 +351,59 @@ evaluated on a 0.01\wn{} grid ($\gamma_i\approx0.07$\wn{} at 1\,atm), with each 
 }
 
 \block{Results: fit to the cross-section}{
-Following Wilson and Gea-Banacloche~[3], the bin-averaged cross-section between \ResFitMin{} and
+\bodyC
+Following Wilson and Gea-Banacloche~[2], the bin-averaged cross-section between \ResFitMin{} and
 \ResFitMax\wn{} is fitted by least squares in $\ln\sigma$ with
 \begin{equation}
   \sigma(\tilde\nu) \approx \sigma_0\,\exp\!\left(-r\,|\tilde\nu-\tilde\nu_0|\right).
 \end{equation}
+\par\vspace{\padC}
 \keyresult{$\sigma_0 = \ResSigZero$\,cm$^2$\\[0.2em] $r = \ResR$\,cm, \quad $\tilde\nu_0 = \ResNuZero$\wn}
-The fit agrees with the averaged cross-section to within a factor of \ResFactor{} across the fitted
+\par\vspace{\padC}
+The fit agrees with the averaged cross-section to within a \textbf{factor of \ResFactor{}} across the fitted
 range, although it does not reproduce the Q-branch peak or the weaker bands. The cross-section falls
-by a factor of $e$ for every \ResEfold\wn{} from the band centre. Since $\gamma_i$ is proportional
-to pressure, at higher altitude the lines are narrower and the absorption between them is weaker.
+by a factor of $e$ for every \ResEfold\wn{} from the band centre. The model uses the 1\,atm
+cross-section at all heights; higher up, the lower pressure narrows the lines ($\gamma_i\propto p$) and weakens
+the absorption between them.
 }
 
 % =====================================================================
-\column{0.25}
+\column{0.31}
 % =====================================================================
-\block{3.\ Energy balance with \cotwo}{
-Near 20\,THz the atmosphere is optically thick. In the single-layer model of Wilson and
-Gea-Banacloche~[3] the troposphere is isothermal and the radiation leaving the top of the atmosphere is
+\block{Energy balance with \cotwo}{
+Near 20\,THz \textbf{the atmosphere is optically thick}. In the single-layer model of Wilson and
+Gea-Banacloche~[2] the troposphere is isothermal and the radiation leaving the top of the atmosphere is
 \begin{equation}
   I^+(\nu) = B(\nu,T_s)\,e^{-OD_s(\nu)} + B(\nu,T_{\rm trop})\left[1-e^{-OD_s(\nu)}\right],
 \end{equation}
 where $OD_s=N_0\,\sigma(\nu)\,z_0$ is the optical depth of the whole column, $N_0$ is the \cotwo{}
-number density at the surface and $z_0=k_BT_s/M_{\rm air}g\approx8$\,km. The top of the
-troposphere is at~[3,7]
-\begin{equation}
-  T_{\rm trop} = T_s + \Gamma z_0 \ln(1-\eta),
-\end{equation}
-with $\Gamma=6.49$\,K\,km$^{-1}$ and $\eta=0.75$. Where \cotwo{} is opaque the Earth emits at
-$T_{\rm trop}$ instead of $T_s$, removing a notch from the spectrum (Fig.~5), so $T_s$ must rise
+number density at the surface and $z_0=k_BT_s/M_{\rm air}g\approx8$\,km. The cooler top of the
+troposphere, $T_{\rm trop}$, follows from a lapse rate of 6.49\,K\,km$^{-1}$~[2,6]. \textbf{Where \cotwo{} is opaque the Earth emits at
+$\boldsymbol{T_{\rm trop}}$ instead of $\boldsymbol{T_s}$}, removing a notch from the spectrum (Fig.~5), so $T_s$ must rise
 to restore the energy balance.
-\posterfig{fig3_outgoing.png}{0.62}{Outgoing flux at 420\,ppm \cotwo{} with the full HITRAN
-cross-section (purple) and the fit of Eq.~(5) (orange), at the balance temperature $T_s$. Dashed
-and dotted: blackbodies at $T_s$ and $T_{\rm trop}$. Grey: the Earth with no atmosphere.}
+\sidefig{fig3_outgoing.png}{0.51}{Outgoing flux at 420\,ppm with the full HITRAN
+cross-section (dark blue) and the fit (red). Dashed and dotted: blackbodies at $T_s$ and
+$T_{\rm trop}$. Grey: no atmosphere.}
 }
 
 \block{Results: surface temperature with \cotwo}{
-\keyresult{420\,ppm \cotwo: \quad $T_s = \ResTs \pm \ResTsErr$\,K}
-\begin{center}
-\begin{tabular}{lcc}
-  \hline
-  \cotwo{} (ppm) & $T_s$, fit of Eq.~(5) (K) & $T_s$, full HITRAN (K) \\
-  \hline
-  280 & \ResTsPreEff & \ResTsPreFull \\
-  420 & \ResTs & \ResTsFull \\
-  840 & \ResTsDblEff & \ResTsDblFull \\
-  \hline
-\end{tabular}
-\end{center}
-\cotwo{} alone warms the surface by about \ResWarm\,K, slightly less with the full spectrum as
-radiation leaks out between the lines. The band centre is already opaque, so extra
-\cotwo{} only widens the edges of the notch. Doubling it cuts the outgoing flux by \ResForcing\Wm,
-in line with detailed radiative-transfer models~[8]. The MODTRAN spectrum in the booklet~[7] also
-has a spike at the notch centre, from the warmer stratosphere, which one layer cannot reproduce.
+\bignumber{accent}{pillred}{Surface temperature with 420\,ppm \cotwo:}{\ResTs\,\textpm\,\ResTsErr\,K}
+\sidefig{fig4_warming.png}{0.51}{$T_s$ against \cotwo{} concentration with the fit (line) and the
+full HITRAN cross-section (squares). It rises steeply, then slowly once the band centre is opaque.}
+\cotwo{} alone warms the surface by \textbf{\ResWarmPrec\,K}. The full spectrum gives a $T_s$ \ResTsDiff\,K lower,
+as radiation leaks out between the lines, so the choice of cross-section is the larger uncertainty. \textbf{The band centre is already opaque}, so extra
+\cotwo{} only widens the edges of the notch. Doubling it cuts the outgoing flux by \textbf{\ResForcing\Wm}, as detailed models find~[7].
 }
 
 \block{Conclusions and further work}{
-\begin{itemize}
-  \item With no atmosphere the Earth would be at $\ResTearth\pm\ResTerr$\,K.
-  \item The \cotwo{} cross-section near 20\,THz is approximated well by the exponential in Eq.~(5).
-  \item 420\,ppm of \cotwo{} gives $T_s\approx\ResTs$\,K and doubling adds about \ResDTEff\,K.
-  \item One isothermal layer and no other gases keep the model below 288\,K. Water vapour and a
-        stratosphere layer are the next steps.
+\vspace{-0.9em}
+\begin{itemize}\setlength{\itemsep}{0.1em}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+  \item With no atmosphere the Earth would be at \textbf{\boldmath$\ResTearth\pm\ResTerr$\,K}, 33\,K below the observed 288\,K.
+  \item The exponential fit gives $T_s$ within \ResTsDiff\,K of the full HITRAN result.
+  \item 420\,ppm of \cotwo{} raises the surface to \textbf{\boldmath$\ResTs$\,K}, a warming of \textbf{\ResWarmPrec\,K}:
+        about a third of the greenhouse effect.
+  \item Doubling \cotwo{} cuts the outgoing flux by \textbf{\ResForcing\Wm} and adds \textbf{\ResDTEff\,K} before feedbacks.
+  \item With one layer and no water vapour the model stays below 288\,K; adding a stratosphere and water vapour is the next step.
 \end{itemize}
 }
 
