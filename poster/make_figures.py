@@ -211,7 +211,7 @@ I_full = np.pi * outgoing_radiance(wn_wide, Ts_eff, sig_full_wide, X_CO2) * to_t
 I_eff = np.pi * outgoing_radiance(wn_wide, Ts_eff, sig_eff, X_CO2) * to_thz
 bb = lambda T: np.pi * planck_nu(wn_to_hz(wn_wide), T) * to_thz
 
-fig, ax = plt.subplots(figsize=(5.0, 3.5))
+fig, ax = plt.subplots(figsize=(5.0, 2.95))
 ax.plot(f_thz, bb(T_E), color=GREY, lw=1.5, label=f"No atmosphere")
 ax.plot(f_thz, bb(Ts_eff), "k--", lw=1.8, label=f"$B(T_s)$, {Ts_eff:.0f} K")
 ax.plot(f_thz, bb(T_trop), ":", color=BLUE, lw=2.5, label=f"$B(T_{{trop}})$, {T_trop:.0f} K")
@@ -221,7 +221,7 @@ ax.set_xlim(0, 50)
 ax.set_ylim(0, 13)
 ax.yaxis.set_major_locator(MultipleLocator(5))
 ax.set_xlabel("Frequency (THz)")
-ax.set_ylabel("Outgoing flux (W m$^{-2}$ THz$^{-1}$)")
+ax.set_ylabel("Flux (W m$^{-2}$ THz$^{-1}$)")
 # no legend: printed this small on the A2 poster it would be unreadable; the caption names every line
 wavenumber_axis(ax).xaxis.set_major_locator(MultipleLocator(500))
 fig.savefig(os.path.join(OUT, "fig3_outgoing.png"), bbox_inches="tight")
