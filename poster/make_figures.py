@@ -247,7 +247,7 @@ ax.text(X_CO2 * 1e6 + 30, 0.5 * (T_E + Ts_eff), f"$\\Delta T$ = {Ts_eff - T_E:.1
 ax.set_xlim(-20, 1000)
 ax.set_ylim(T_E - 1, Ts_curve.max() + 2.5)
 ax.set_xlabel("CO$_2$ concentration (ppm)")
-ax.set_ylabel("Surface temperature $T_s$ (K)")
+ax.set_ylabel("$T_s$ (K)")
 ax.yaxis.set_major_locator(MultipleLocator(5))
 ax.yaxis.set_major_formatter(FormatStrFormatter("%d"))
 # no legend: the caption explains the line and the squares
